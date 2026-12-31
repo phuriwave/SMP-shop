@@ -11,6 +11,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare mod source
+        run: |
+          if [ -f "smpshop-fabric-26.2.zip" ] && [ ! -f "build.gradle" ]; then
+            unzip -o smpshop-fabric-26.2.zip
+          fi
+          if [ -d "smpshop-fabric-26.2" ] && [ ! -f "build.gradle" ]; then
+            cp -r smpshop-fabric-26.2/* .
+          fi
+          sed -i 's/loom_version=.*/loom_version=1.17.19/' gradle.properties
+
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
